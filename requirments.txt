@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+growwapi
+pandas
+numpy
+pyotp
+google-genai
+feedparser
