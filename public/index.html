@@ -15,10 +15,13 @@
     .levels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; text-align: center; }
     .lvl-box { background: #0f172a; padding: 8px; border-radius: 8px; font-size: 11px; }
     .lvl-val { font-size: 14px; font-weight: 800; margin-top: 3px; }
+    .lvl-note { font-size: 11px; color: #94a3b8; margin-top: 8px; text-align: center; }
     .controls { display: flex; gap: 8px; margin-bottom: 12px; }
     input { flex: 1; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 8px; font-size: 14px; }
     .run-btn { background: #22c55e; color: #052e16; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    .run-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .badge { background: #1d4ed8; font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    .badge.err { background: #dc2626; }
     .action-box { background: #0f172a; border-left: 4px solid #22c55e; padding: 10px; border-radius: 6px; font-size: 14px; font-weight: 700; margin: 8px 0; }
     .ai-box { background: #0f172a; border: 1px solid #334155; padding: 10px; border-radius: 8px; font-size: 13px; line-height: 1.5; white-space: pre-line; color: #e2e8f0; }
     .oc-wrap { overflow-x: auto; max-height: 320px; }
@@ -27,7 +30,8 @@
     td { padding: 7px 5px; border-bottom: 1px solid #1e293b; }
     .strike-col { text-align: center; font-weight: 800; background: #1e293b; color: #38bdf8; }
     .atm-row td { background: rgba(37, 99, 235, 0.25); }
-    .ce-col { color: #f87171; } .pe-col { color: #4ade80; }
+    .ce-col { color: #f87171; }
+    .pe-col { color: #4ade80; }
     ul { padding-left: 18px; margin: 6px 0 0; font-size: 12px; color: #cbd5e1; }
     li { margin-bottom: 5px; }
   </style>
@@ -43,23 +47,24 @@
     <div id="ai_chart" style="height: 290px; width: 100%;"></div>
     <div class="levels">
       <div class="lvl-box" style="border-bottom: 3px solid #38bdf8;">
-        <div style="color:#94a3b8;">ENTRY</div>
+        <div style="color:#94a3b8;">SPOT ENTRY</div>
         <div class="lvl-val" style="color:#38bdf8;" id="entryVal">--</div>
       </div>
       <div class="lvl-box" style="border-bottom: 3px solid #22c55e;">
-        <div style="color:#94a3b8;">TARGET</div>
+        <div style="color:#94a3b8;">SPOT TARGET</div>
         <div class="lvl-val" style="color:#22c55e;" id="targetVal">--</div>
       </div>
       <div class="lvl-box" style="border-bottom: 3px solid #ef4444;">
-        <div style="color:#94a3b8;">STOP LOSS</div>
+        <div style="color:#94a3b8;">SPOT SL</div>
         <div class="lvl-val" style="color:#ef4444;" id="slVal">--</div>
       </div>
     </div>
+    <div class="lvl-note">Levels track index spot price. Set option premium SL separately in Groww.</div>
   </div>
 
   <div class="controls">
-    <input type="number" id="capitalInput" value="50000" placeholder="Capital (₹)" />
-    <button class="run-btn" onclick="runLiveScan()">Scan Now</button>
+    <input type="number" id="capitalInput" value="50000" min="5000" step="1000" placeholder="Capital (₹)" />
+    <button class="run-btn" id="scanBtn" onclick="runLiveScan()">Scan Now</button>
   </div>
 
   <div class="card">
@@ -68,12 +73,12 @@
     <div style="font-size:17px; font-weight:800; color:#38bdf8; margin-top:8px;" id="topStrategy">Simulating Options...</div>
     <div class="action-box" id="topAction">--</div>
     <div style="font-size:12px; color:#94a3b8; margin-bottom:8px;" id="topMetrics">--</div>
-    <div style="font-weight:700; font-size:13px; margin-bottom:4px; color:#a78bfa;">✨ Gemini AI Co-Pilot & News Analysis</div>
+    <div style="font-weight:700; font-size:13px; margin-bottom:4px; color:#a78bfa;">Gemini AI Co-Pilot &amp; News Analysis</div>
     <div class="ai-box" id="aiPlan">Running Agent Skills...</div>
   </div>
 
   <div class="card">
-    <div style="font-weight:700; margin-bottom:8px;">Complete Option Chain (OI, IV & LTP)</div>
+    <div style="font-weight:700; margin-bottom:8px;">Option Chain (OI, IV &amp; LTP)</div>
     <div class="oc-wrap">
       <table>
         <thead>
@@ -85,13 +90,14 @@
   </div>
 
   <div class="card">
-    <div style="font-weight:700; margin-bottom:4px;">📰 Live Market News Feed</div>
+    <div style="font-weight:700; margin-bottom:4px;">Live Market News Feed</div>
     <ul id="newsList"></ul>
   </div>
 
   <script>
     let currentIndex = 'NIFTY';
-    const chart = LightweightCharts.createChart(document.getElementById('ai_chart'), {
+    const chartEl = document.getElementById('ai_chart');
+    const chart = LightweightCharts.createChart(chartEl, {
       layout: { background: { color: '#0f172a' }, textColor: '#cbd5e1' },
       grid: { vertLines: { color: '#1e293b' }, horzLines: { color: '#1e293b' } },
       timeScale: { timeVisible: true, secondsVisible: false },
@@ -102,11 +108,17 @@
     });
     let priceLines = [];
 
-    function renderAll(d) {
-      document.getElementById('modeBadge').innerText = `${d.index} • ${d.mode}`;
-      document.getElementById('updatedTime').innerText = d.timestamp;
+    window.addEventListener('resize', () => {
+      chart.applyOptions({ width: chartEl.clientWidth });
+    });
 
-      if (d.candles && d.chart_signal) {
+    function renderAll(d) {
+      const badge = document.getElementById('modeBadge');
+      badge.classList.remove('err');
+      badge.innerText = `${d.index} • ${d.mode}`;
+      document.getElementById('updatedTime').innerText = d.timestamp || '--';
+
+      if (d.candles && d.candles.length && d.chart_signal) {
         candleSeries.setData(d.candles);
         priceLines.forEach(l => candleSeries.removePriceLine(l));
         priceLines = [
@@ -115,11 +127,12 @@
           candleSeries.createPriceLine({ price: d.chart_signal.sl, color: '#ef4444', lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: 'SL' })
         ];
         const last = d.candles[d.candles.length - 1];
+        const isBearish = (d.chart_signal.strike || '').includes('PE');
         candleSeries.setMarkers([{
           time: last.time,
-          position: d.chart_signal.direction === 'BUY' ? 'belowBar' : 'aboveBar',
-          color: d.chart_signal.direction === 'BUY' ? '#22c55e' : '#ef4444',
-          shape: d.chart_signal.direction === 'BUY' ? 'arrowUp' : 'arrowDown',
+          position: isBearish ? 'aboveBar' : 'belowBar',
+          color: isBearish ? '#ef4444' : '#22c55e',
+          shape: isBearish ? 'arrowDown' : 'arrowUp',
           text: `${d.chart_signal.direction} ${d.chart_signal.strike}`
         }]);
         document.getElementById('entryVal').innerText = d.chart_signal.entry;
@@ -129,13 +142,13 @@
       }
 
       const top = d.top_pick || {};
-      document.getElementById('topStrategy').innerText = `${top.strategy} (Score: ${top.sim_score})`;
-      document.getElementById('topAction').innerText = `Breakeven: ${top.breakeven} | Cap Needed: ₹${top.capital_needed}`;
-      document.getElementById('topMetrics').innerText = `Max Profit: ₹${top.max_profit} | Max Loss: ₹${top.max_loss} | POP: ${top.pop}%`;
-      document.getElementById('aiPlan').innerText = d.ai_copilot_plan;
+      document.getElementById('topStrategy').innerText = `${top.strategy || 'N/A'} (Score: ${top.sim_score ?? '--'})`;
+      document.getElementById('topAction').innerText = `Breakeven: ${top.breakeven || '--'} | Cap Needed: ₹${top.capital_needed ?? '--'}`;
+      document.getElementById('topMetrics').innerText = `Max Profit: ₹${top.max_profit ?? '--'} | Max Loss: ₹${top.max_loss ?? '--'} | POP: ${top.pop ?? '--'}%`;
+      document.getElementById('aiPlan').innerText = d.ai_copilot_plan || 'No AI plan returned.';
 
       const step = d.index === 'NIFTY' ? 50 : 100;
-      const atm = Math.round(d.spot / step) * step;
+      const atm = Math.round((d.spot || 0) / step) * step;
       document.getElementById('ocBody').innerHTML = (d.option_chain_rows || []).map(r => `
         <tr class="${r.strike === atm ? 'atm-row' : ''}">
           <td class="ce-col">${r.ce_oi}</td><td>${r.ce_iv}%</td><td class="ce-col"><strong>${r.ce_ltp}</strong></td>
@@ -155,9 +168,23 @@
     }
 
     async function runLiveScan() {
+      const btn = document.getElementById('scanBtn');
+      const badge = document.getElementById('modeBadge');
       const cap = document.getElementById('capitalInput').value || 50000;
-      const res = await fetch(`/api/simulate?index=${currentIndex}&capital=${cap}`);
-      renderAll(await res.json());
+      btn.disabled = true;
+      btn.innerText = 'Scanning...';
+      try {
+        const res = await fetch(`/api/simulate?index=${encodeURIComponent(currentIndex)}&capital=${encodeURIComponent(cap)}`);
+        if (!res.ok) throw new Error(`API returned ${res.status}`);
+        renderAll(await res.json());
+      } catch (err) {
+        badge.classList.add('err');
+        badge.innerText = 'SCAN ERROR';
+        document.getElementById('aiPlan').innerText = `Failed to load simulation: ${err.message}. Check Vercel logs and environment variables.`;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Scan Now';
+      }
     }
 
     async function init() {
