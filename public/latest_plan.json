@@ -1,255 +1,304 @@
 {
-  "timestamp": "06 Dec 2026, 17:15:59 IST",
+  "timestamp": "06 Dec 2026, 18:05:29 IST",
   "mode": "MOCK SIMULATION",
   "index": "NIFTY",
   "spot": 25650.0,
+  "lot_size": 75,
+  "atr": 45.0,
+  "dte": 3.0,
   "candles": [
     {
-      "time": 1796553959,
+      "time": 1796575828,
       "open": 25590.0,
-      "high": 25604.0,
-      "low": 25583.0,
-      "close": 25596.0
+      "high": 25598.0,
+      "low": 25580.5,
+      "close": 25587.5
     },
     {
-      "time": 1796554259,
-      "open": 25596.0,
-      "high": 25604.0,
-      "low": 25587.0,
-      "close": 25594.0
+      "time": 1796576128,
+      "open": 25587.5,
+      "high": 25602.5,
+      "low": 25580.5,
+      "close": 25594.5
     },
     {
-      "time": 1796554559,
-      "open": 25594.0,
-      "high": 25608.0,
-      "low": 25587.0,
-      "close": 25600.0
+      "time": 1796576428,
+      "open": 25594.5,
+      "high": 25602.5,
+      "low": 25585.0,
+      "close": 25592.0
     },
     {
-      "time": 1796554859,
-      "open": 25600.0,
-      "high": 25608.0,
-      "low": 25591.0,
-      "close": 25598.0
+      "time": 1796576728,
+      "open": 25592.0,
+      "high": 25607.0,
+      "low": 25585.0,
+      "close": 25599.0
     },
     {
-      "time": 1796555159,
-      "open": 25598.0,
-      "high": 25612.0,
-      "low": 25591.0,
-      "close": 25604.0
+      "time": 1796577028,
+      "open": 25599.0,
+      "high": 25607.0,
+      "low": 25589.5,
+      "close": 25596.5
     },
     {
-      "time": 1796555459,
-      "open": 25604.0,
-      "high": 25612.0,
-      "low": 25595.0,
-      "close": 25602.0
+      "time": 1796577328,
+      "open": 25596.5,
+      "high": 25611.5,
+      "low": 25589.5,
+      "close": 25603.5
     },
     {
-      "time": 1796555759,
-      "open": 25602.0,
+      "time": 1796577628,
+      "open": 25603.5,
+      "high": 25611.5,
+      "low": 25594.0,
+      "close": 25601.0
+    },
+    {
+      "time": 1796577928,
+      "open": 25601.0,
       "high": 25616.0,
-      "low": 25595.0,
+      "low": 25594.0,
       "close": 25608.0
     },
     {
-      "time": 1796556059,
+      "time": 1796578228,
       "open": 25608.0,
       "high": 25616.0,
-      "low": 25599.0,
-      "close": 25606.0
+      "low": 25598.5,
+      "close": 25605.5
     },
     {
-      "time": 1796556359,
-      "open": 25606.0,
-      "high": 25620.0,
-      "low": 25599.0,
-      "close": 25612.0
+      "time": 1796578528,
+      "open": 25605.5,
+      "high": 25620.5,
+      "low": 25598.5,
+      "close": 25612.5
     },
     {
-      "time": 1796556659,
-      "open": 25612.0,
-      "high": 25620.0,
+      "time": 1796578828,
+      "open": 25612.5,
+      "high": 25620.5,
       "low": 25603.0,
       "close": 25610.0
     },
     {
-      "time": 1796556959,
+      "time": 1796579128,
       "open": 25610.0,
-      "high": 25624.0,
+      "high": 25625.0,
       "low": 25603.0,
-      "close": 25616.0
+      "close": 25617.0
     },
     {
-      "time": 1796557259,
-      "open": 25616.0,
-      "high": 25624.0,
-      "low": 25607.0,
-      "close": 25614.0
+      "time": 1796579428,
+      "open": 25617.0,
+      "high": 25625.0,
+      "low": 25607.5,
+      "close": 25614.5
+    },
+    {
+      "time": 1796579728,
+      "open": 25614.5,
+      "high": 25629.5,
+      "low": 25607.5,
+      "close": 25621.5
+    },
+    {
+      "time": 1796580028,
+      "open": 25621.5,
+      "high": 25629.5,
+      "low": 25612.0,
+      "close": 25619.0
     }
   ],
   "chart_signal": {
-    "direction": "BUY",
-    "strike": "25650.0 PE",
+    "direction": "SELL",
+    "strike": "25650/25550 Spread",
     "entry": 25650.0,
     "target": 25560.0,
     "sl": 25695.0
   },
   "top_pick": {
-    "strategy": "Long Put (25650.0 PE)",
-    "direction": "BUY",
-    "strike_label": "25650.0 PE",
-    "capital_needed": 8400,
-    "max_profit": 3295,
-    "max_loss": 1745,
-    "breakeven": "Below 25538",
-    "pop": 36.7,
-    "rr_ratio": 1.89,
-    "level_basis": "SPOT_REFERENCE",
+    "strategy": "Bear Put Spread (25650/25550 PE)",
+    "direction": "SELL",
+    "strike_label": "25650/25550 PE",
+    "entry_price": 35.0,
+    "lot_size": 75,
+    "capital_needed": 17755,
+    "max_profit": 4745,
+    "max_loss": 2755,
+    "breakeven": "Below 25615",
+    "pop": 46.2,
+    "rr_ratio": 1.72,
     "chart_levels": {
-      "direction": "BUY",
-      "strike": "25650.0 PE",
+      "direction": "SELL",
+      "strike": "25650/25550 Spread",
       "entry": 25650.0,
       "target": 25560.0,
       "sl": 25695.0
     },
-    "sim_score": 50.4
+    "sim_score": 53.5
   },
   "all_strategies": [
     {
-      "strategy": "Long Put (25650.0 PE)",
-      "direction": "BUY",
-      "strike_label": "25650.0 PE",
-      "capital_needed": 8400,
-      "max_profit": 3295,
-      "max_loss": 1745,
-      "breakeven": "Below 25538",
-      "pop": 36.7,
-      "rr_ratio": 1.89,
-      "level_basis": "SPOT_REFERENCE",
+      "strategy": "Bear Put Spread (25650/25550 PE)",
+      "direction": "SELL",
+      "strike_label": "25650/25550 PE",
+      "entry_price": 35.0,
+      "lot_size": 75,
+      "capital_needed": 17755,
+      "max_profit": 4745,
+      "max_loss": 2755,
+      "breakeven": "Below 25615",
+      "pop": 46.2,
+      "rr_ratio": 1.72,
       "chart_levels": {
-        "direction": "BUY",
-        "strike": "25650.0 PE",
+        "direction": "SELL",
+        "strike": "25650/25550 Spread",
         "entry": 25650.0,
         "target": 25560.0,
         "sl": 25695.0
       },
-      "sim_score": 50.4
+      "sim_score": 53.5
     },
     {
-      "strategy": "Long Call (25650.0 CE)",
+      "strategy": "Long Put (25650 PE)",
+      "direction": "SELL",
+      "strike_label": "25650 PE",
+      "entry_price": 110.0,
+      "lot_size": 75,
+      "capital_needed": 8250,
+      "max_profit": 3235,
+      "max_loss": 1715,
+      "breakeven": "Below 25540",
+      "pop": 37.8,
+      "rr_ratio": 2.0,
+      "chart_levels": {
+        "direction": "SELL",
+        "strike": "25650 PE",
+        "entry": 25650.0,
+        "target": 25560.0,
+        "sl": 25695.0
+      },
+      "sim_score": 52.7
+    },
+    {
+      "strategy": "Long Call (25650 CE)",
       "direction": "BUY",
-      "strike_label": "25650.0 CE",
-      "capital_needed": 8625,
-      "max_profit": 3385,
-      "max_loss": 1790,
-      "breakeven": "Above 25765",
-      "pop": 35.9,
-      "rr_ratio": 1.89,
-      "level_basis": "SPOT_REFERENCE",
+      "strike_label": "25650 CE",
+      "entry_price": 110.0,
+      "lot_size": 75,
+      "capital_needed": 8250,
+      "max_profit": 3235,
+      "max_loss": 1715,
+      "breakeven": "Above 25760",
+      "pop": 37.3,
+      "rr_ratio": 2.0,
       "chart_levels": {
         "direction": "BUY",
-        "strike": "25650.0 CE",
+        "strike": "25650 CE",
         "entry": 25650.0,
         "target": 25740.0,
         "sl": 25605.0
       },
-      "sim_score": 49.9
-    },
-    {
-      "strategy": "Bull Call Spread (25650.0/25750.0 CE)",
-      "direction": "BUY",
-      "strike_label": "25650.0/25750.0 CE",
-      "capital_needed": 22630,
-      "max_profit": 500,
-      "max_loss": 7630,
-      "breakeven": "Above 25750",
-      "pop": 37.6,
-      "rr_ratio": 0.07,
-      "level_basis": "SPOT_REFERENCE",
-      "chart_levels": {
-        "direction": "BUY",
-        "strike": "25650.0/25750.0 Spread",
-        "entry": 25650.0,
-        "target": 25740.0,
-        "sl": 25605.0
-      },
-      "sim_score": 23.6
+      "sim_score": 52.4
     }
   ],
   "option_chain_rows": [
     {
+      "strike": 25450,
+      "ce_oi": "58.4L",
+      "ce_iv": 15.8,
+      "ce_ltp": 240.0,
+      "pe_ltp": 40.0,
+      "pe_iv": 16.1,
+      "pe_oi": "62.1L"
+    },
+    {
       "strike": 25500,
-      "ce_oi": "107.2L",
-      "ce_iv": 14.4,
-      "ce_ltp": 301.0,
-      "pe_ltp": 15.0,
-      "pe_iv": 14.6,
-      "pe_oi": "105.5L"
+      "ce_oi": "74.4L",
+      "ce_iv": 15.6,
+      "ce_ltp": 207.5,
+      "pe_ltp": 57.5,
+      "pe_iv": 15.8,
+      "pe_oi": "77.1L"
     },
     {
       "strike": 25550,
-      "ce_oi": "93.2L",
-      "ce_iv": 14.2,
-      "ce_ltp": 239.0,
-      "pe_ltp": 15.0,
-      "pe_iv": 14.4,
-      "pe_oi": "94.5L"
+      "ce_oi": "90.4L",
+      "ce_iv": 15.3,
+      "ce_ltp": 175.0,
+      "pe_ltp": 75.0,
+      "pe_iv": 15.6,
+      "pe_oi": "92.1L"
     },
     {
       "strike": 25600,
-      "ce_oi": "79.2L",
-      "ce_iv": 14.0,
-      "ce_ltp": 177.0,
-      "pe_ltp": 50.0,
-      "pe_iv": 14.2,
-      "pe_oi": "83.5L"
+      "ce_oi": "106.4L",
+      "ce_iv": 15.1,
+      "ce_ltp": 142.5,
+      "pe_ltp": 92.5,
+      "pe_iv": 15.3,
+      "pe_oi": "107.1L"
     },
     {
       "strike": 25650,
-      "ce_oi": "65.2L",
-      "ce_iv": 13.8,
-      "ce_ltp": 115.0,
-      "pe_ltp": 112.0,
-      "pe_iv": 14.0,
-      "pe_oi": "72.5L"
+      "ce_oi": "122.4L",
+      "ce_iv": 14.8,
+      "ce_ltp": 110.0,
+      "pe_ltp": 110.0,
+      "pe_iv": 15.1,
+      "pe_oi": "122.1L"
     },
     {
       "strike": 25700,
-      "ce_oi": "79.2L",
-      "ce_iv": 14.0,
-      "ce_ltp": 53.0,
-      "pe_ltp": 174.0,
-      "pe_iv": 14.2,
-      "pe_oi": "83.5L"
+      "ce_oi": "106.4L",
+      "ce_iv": 15.1,
+      "ce_ltp": 92.5,
+      "pe_ltp": 142.5,
+      "pe_iv": 15.3,
+      "pe_oi": "107.1L"
     },
     {
       "strike": 25750,
-      "ce_oi": "93.2L",
-      "ce_iv": 14.2,
-      "ce_ltp": 15.0,
-      "pe_ltp": 236.0,
-      "pe_iv": 14.4,
-      "pe_oi": "94.5L"
+      "ce_oi": "90.4L",
+      "ce_iv": 15.3,
+      "ce_ltp": 75.0,
+      "pe_ltp": 175.0,
+      "pe_iv": 15.6,
+      "pe_oi": "92.1L"
     },
     {
       "strike": 25800,
-      "ce_oi": "107.2L",
-      "ce_iv": 14.4,
-      "ce_ltp": 15.0,
-      "pe_ltp": 298.0,
-      "pe_iv": 14.6,
-      "pe_oi": "105.5L"
+      "ce_oi": "74.4L",
+      "ce_iv": 15.6,
+      "ce_ltp": 57.5,
+      "pe_ltp": 207.5,
+      "pe_iv": 15.8,
+      "pe_oi": "77.1L"
+    },
+    {
+      "strike": 25850,
+      "ce_oi": "58.4L",
+      "ce_iv": 15.8,
+      "ce_ltp": 40.0,
+      "pe_ltp": 240.0,
+      "pe_iv": 16.1,
+      "pe_oi": "62.1L"
     }
   ],
+  "news_data_points": {
+    "macro_driver": "RBI Policy & Rate Outlook",
+    "event_risk": "HIGH (Event / IV Crush Risk)",
+    "news_bias": "MIXED / RANGE-BOUND",
+    "bankex_sensitivity": "High Sensitivity (Banking Event Active)"
+  },
   "headlines": [
-    "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%",
-    "SpiceJet Q4 Results: Net loss widens to Rs 705 crore; fundraise to put airline on \u2018stable footing\u2019, says MD Ajay Singh",
-    "2026 in crypto: What changed, what held up, and the road ahead for India",
-    "Bitcoin plunges below $42,000 for the first time in 3 years on AI-driven encryption fears",
-    "Wall Street's 23-hour trading shift: Opportunity or a risky bet?",
-    "Empower India among 4 penny stocks that crashed up to 71% in six months"
+    "RBI MPC policy decision in focus; banking stocks see heightened pre-policy volatility",
+    "Crude oil firmness and elevated US Treasury yields keep Nifty 50 & Sensex cautious",
+    "FII derivatives positioning shows defensive hedging in Bankex & Bank Nifty ahead of policy"
   ],
-  "ai_copilot_plan": "Gemini AI Co-Pilot unavailable: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+  "ai_copilot_plan": "Gemini AI temporarily unavailable: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
 }
